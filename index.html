@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get WholesaleReady — User Guide</title>
+<style>
+  :root{
+    --ink:#1c2b22;
+    --ink-soft:#4a5a50;
+    --paper:#f3f2ec;
+    --panel:#ffffff;
+    --line:#e0ddd0;
+    --green:#1a6b45;
+    --green-deep:#0c3f28;
+    --green-darker:#0a3221;
+    --green-tint:#e7f0ea;
+    --gold:#e0a317;
+    --gold-soft:#f4d68a;
+    --amber:#b8761f;
+    --amber-tint:#f7ecd9;
+    --radius:14px;
+    --maxw:920px;
+    --sidebar:288px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.62;font-size:16px;-webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+  .layout{display:flex;min-height:100vh;}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    width:var(--sidebar);flex:0 0 var(--sidebar);
+    background:linear-gradient(180deg,var(--green-deep),var(--green-darker));
+    color:#cfe0d6;position:sticky;top:0;height:100vh;overflow-y:auto;
+    padding:26px 20px 70px;
+  }
+  .sidebar::-webkit-scrollbar{width:7px;}
+  .sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px;}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:30px;padding:0 6px;}
+  .brand .mark{
+    width:42px;height:42px;flex:0 0 42px;border-radius:11px;
+    background:linear-gradient(135deg,var(--gold),#c98a0c);
+    display:grid;place-items:center;font-size:20px;
+    box-shadow:0 4px 14px rgba(224,163,23,.35),inset 0 0 0 1px rgba(255,255,255,.2);
+  }
+  .brand .title{font-size:16px;font-weight:700;color:#fff;line-height:1.15;letter-spacing:.2px;}
+  .brand .sub{font-size:9.5px;letter-spacing:1.8px;text-transform:uppercase;color:#7fb89a;margin-top:2px;}
+
+  .nav-label{
+    font-size:10px;letter-spacing:1.8px;text-transform:uppercase;
+    color:#5f9a7e;margin:24px 0 6px 12px;font-weight:700;
+  }
+  .sidebar nav a{
+    display:flex;align-items:center;gap:12px;color:#cbded3;text-decoration:none;
+    font-size:13.5px;padding:7px 11px;border-radius:8px;margin:1px 0;
+    transition:background .15s,color .15s;
+  }
+  .sidebar nav a:hover{background:rgba(255,255,255,.08);color:#fff;}
+  .sidebar nav a .n{
+    font-size:10px;width:22px;height:22px;flex:0 0 22px;border-radius:6px;
+    background:rgba(255,255,255,.07);display:grid;place-items:center;
+    font-family:ui-monospace,Menlo,monospace;color:#8fc0a6;font-weight:600;
+  }
+  .sidebar nav a:hover .n{background:var(--gold);color:#3a2a00;}
+
+  /* ---------- Main ---------- */
+  .main{flex:1 1 auto;min-width:0;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(90% 130% at 88% 0%, rgba(90,170,120,.45), transparent 55%),
+      linear-gradient(135deg,var(--green-deep),var(--green));
+    color:#eafff4;padding:54px 56px 60px;
+  }
+  .hero-inner{max-width:var(--maxw);margin:0 auto;}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;
+    border:1px solid rgba(224,163,23,.5);background:rgba(224,163,23,.12);
+    color:var(--gold-soft);font-size:11px;font-weight:700;letter-spacing:1.6px;
+    text-transform:uppercase;padding:6px 15px;border-radius:999px;margin-bottom:24px;
+  }
+  .hero h1{
+    font-size:54px;line-height:1.02;margin:0 0 18px;font-weight:700;letter-spacing:-.5px;
+  }
+  .hero h1 .gold{color:var(--gold);}
+  .hero p{font-size:18px;color:#cfe7d9;margin:0;max-width:58ch;line-height:1.55;}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px;font-size:13.5px;color:#bcdac9;}
+  .hero-meta b{color:#fff;font-weight:600;}
+
+  /* ---------- Content ---------- */
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:56px 56px 120px;}
+  section{margin-bottom:56px;scroll-margin-top:24px;}
+  .sec-head{display:flex;align-items:center;gap:16px;margin-bottom:6px;}
+  .sec-num{
+    width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:var(--green);
+    color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;
+    font-family:ui-monospace,Menlo,monospace;box-shadow:0 4px 12px rgba(26,107,69,.28);
+  }
+  h2{font-size:30px;font-weight:700;letter-spacing:-.4px;margin:0;color:var(--green-deep);}
+  .sec-sub{color:var(--ink-soft);font-size:15px;margin:2px 0 0;}
+  .rule{height:1px;background:var(--line);margin:18px 0 24px;}
+  .section-intro{color:var(--ink-soft);margin:0 0 22px;font-size:16px;}
+  h3{font-size:19px;font-weight:700;margin:30px 0 8px;color:var(--green-deep);}
+  p{margin:0 0 14px;}
+  a{color:var(--green);}
+  ul,ol{margin:0 0 16px;padding-left:22px;}
+  li{margin:6px 0;}
+  strong{color:var(--ink);}
+  em{color:var(--ink-soft);}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:22px 0;}
+  .grid.three{grid-template-columns:repeat(3,1fr);}
+  .card{
+    border:1px solid var(--line);background:var(--panel);
+    border-radius:12px;padding:22px 24px;
+  }
+  .card .ic{font-size:22px;margin-bottom:10px;display:block;}
+  .card h4{margin:0 0 6px;font-size:15.5px;font-weight:700;}
+  .card p{font-size:14px;color:var(--ink-soft);margin:0;line-height:1.5;}
+
+  /* Callouts */
+  .note,.warn,.tip{border-radius:11px;padding:15px 20px;margin:20px 0;border-left:4px solid var(--green);background:var(--green-tint);font-size:15px;}
+  .note .lab,.warn .lab,.tip .lab{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:5px;color:var(--green-deep);font-weight:700;}
+  .warn{border-left-color:var(--amber);background:var(--amber-tint);}
+  .warn .lab{color:var(--amber);}
+  .tip{border-left-color:#2f9c68;background:#eafaf1;}
+
+  /* Flow / numbered steps */
+  .flow{counter-reset:s;list-style:none;padding:0;margin:18px 0;}
+  .flow li{counter-increment:s;position:relative;padding:14px 16px 14px 58px;margin:10px 0;border:1px solid var(--line);border-radius:11px;background:var(--panel);font-size:15px;}
+  .flow li::before{content:counter(s);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:8px;background:var(--green);color:#fff;display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:14px;font-weight:700;}
+  .flow li strong{display:block;margin-bottom:1px;}
+
+  /* Table */
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px;background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden;}
+  th,td{text-align:left;padding:11px 15px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:var(--green-tint);font-weight:700;color:var(--green-deep);font-size:12px;letter-spacing:.4px;text-transform:uppercase;}
+  tr:last-child td{border-bottom:none;}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:#eceadd;color:var(--green-deep);padding:1.5px 6px;border-radius:5px;}
+  .field{font-family:ui-monospace,monospace;font-size:13px;color:var(--ink);font-weight:600;}
+
+  /* Role badges */
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .rbadge{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid #c4ddcf;background:var(--green-tint);color:var(--green-deep);}
+
+  /* FAQ */
+  details{border:1px solid var(--line);border-radius:11px;background:var(--panel);margin:10px 0;padding:0 20px;}
+  details summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  details summary::-webkit-details-marker{display:none;}
+  details summary::after{content:"+";font-family:ui-monospace,monospace;color:var(--green);font-size:22px;font-weight:400;}
+  details[open] summary::after{content:"–";}
+  details[open] summary{border-bottom:1px solid var(--line);}
+  details .body{padding:14px 0 18px;color:var(--ink-soft);font-size:15px;}
+  details .body p:last-child{margin-bottom:0;}
+
+  footer{border-top:1px solid var(--line);padding-top:24px;margin-top:60px;font-size:13px;color:var(--ink-soft);}
+  footer .v{font-family:ui-monospace,monospace;color:var(--green);}
+
+  @media (max-width:920px){
+    :root{--sidebar:0px;}
+    .sidebar{display:none;}
+    .hero{padding:40px 24px 44px;}
+    .hero h1{font-size:38px;}
+    .wrap{padding:38px 22px 90px;}
+    .grid,.grid.three{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">🏷️</div>
+      <div>
+        <div class="title">Get WholesaleReady</div>
+        <div class="sub">User Documentation</div>
+      </div>
+    </div>
+
+    <div class="nav-label">Overview</div>
+    <nav>
+      <a href="#about"><span class="n">01</span> What is this app?</a>
+      <a href="#install"><span class="n">02</span> Installation &amp; setup</a>
+      <a href="#billing"><span class="n">03</span> Plans &amp; billing</a>
+      <a href="#dashboard"><span class="n">04</span> Dashboard</a>
+    </nav>
+
+    <div class="nav-label">Core Features</div>
+    <nav>
+      <a href="#groups"><span class="n">05</span> Price groups</a>
+      <a href="#volume"><span class="n">06</span> Volume / tiered pricing</a>
+      <a href="#pricing"><span class="n">07</span> Per-product pricing</a>
+      <a href="#minorder"><span class="n">08</span> Minimum order rules</a>
+      <a href="#applications"><span class="n">09</span> Applications</a>
+      <a href="#companies"><span class="n">10</span> Company profiles</a>
+      <a href="#team"><span class="n">11</span> Team management</a>
+    </nav>
+
+    <div class="nav-label">B2B Operations</div>
+    <nav>
+      <a href="#terms"><span class="n">12</span> Net payment terms</a>
+      <a href="#credit"><span class="n">13</span> Store credit</a>
+      <a href="#reps"><span class="n">14</span> Sales reps &amp; automation</a>
+      <a href="#erp"><span class="n">15</span> ERP integration</a>
+    </nav>
+
+    <div class="nav-label">Settings &amp; Storefront</div>
+    <nav>
+      <a href="#settings"><span class="n">16</span> Settings page</a>
+      <a href="#loyalty"><span class="n">17</span> Loyalty discount</a>
+      <a href="#ticker"><span class="n">18</span> Wholesale ticker</a>
+      <a href="#drafts"><span class="n">19</span> Save to list / drafts</a>
+      <a href="#scope"><span class="n">20</span> Product scope</a>
+      <a href="#blocks"><span class="n">21</span> Storefront blocks</a>
+      <a href="#checkout"><span class="n">22</span> Checkout flow</a>
+    </nav>
+
+    <div class="nav-label">Help</div>
+    <nav>
+      <a href="#faq"><span class="n">23</span> FAQ &amp; troubleshooting</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <header class="hero">
+      <div class="hero-inner">
+        <span class="pill">📘 Official Documentation</span>
+        <h1 class="serif">Get <span class="gold">WholesaleReady</span><br>User Guide</h1>
+        <p>Everything you need to set up, configure, and manage your B2B wholesale pricing — from installation to your first approved customer.</p>
+        <div class="hero-meta">
+          <span>📦 <b>23 Sections</b></span>
+          <span>🛍️ <b>Shopify Embedded App</b></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+    <!-- 01 ABOUT -->
+    <section id="about">
+      <div class="sec-head"><div class="sec-num">1</div><h2 class="serif">What is Get WholesaleReady?</h2></div>
+      <p class="sec-sub">A complete B2B wholesale pricing solution for Shopify stores.</p>
+      <div class="rule"></div>
+      <p><strong>Get WholesaleReady</strong> is a Shopify embedded app that brings full wholesale (B2B) pricing to your store — without needing a separate storefront, a Shopify Plus plan, or a complex setup. You define who gets wholesale pricing and the rules they must meet, and the app applies the right prices automatically at checkout.</p>
+
+      <div class="grid">
+        <div class="card"><span class="ic">🏷️</span><h4>Wholesale price groups</h4><p>Create Gold, Silver, and Bronze tiers, each with its own discount, minimums, and volume tiers.</p></div>
+        <div class="card"><span class="ic">📋</span><h4>Wholesale applications</h4><p>Customers apply through a storefront form. Approve or reject from your admin — tagging is automatic.</p></div>
+        <div class="card"><span class="ic">🏢</span><h4>Company profiles &amp; teams</h4><p>Group buyers under a company with roles like Owner and Designer, plus per-company approval workflows.</p></div>
+        <div class="card"><span class="ic">💳</span><h4>Net terms &amp; store credit</h4><p>Offer net payment terms, store credit, sales-rep assignment, and ERP integration for serious B2B operations.</p></div>
+        <div class="card"><span class="ic">📊</span><h4>Volume / tiered pricing</h4><p>Reward bigger orders with "buy more, save more" tier tables shown on the product page.</p></div>
+        <div class="card"><span class="ic">🛒</span><h4>Automatic checkout pricing</h4><p>Qualifying carts get the right price at checkout — no discount code for the customer to enter.</p></div>
+      </div>
+
+      <div class="note"><span class="lab">In plain terms</span>You set the rules in the admin. Customers apply and get approved. Approved customers then automatically see and pay wholesale prices when their cart meets the minimums you set.</div>
+    </section>
+
+    <!-- 02 INSTALL -->
+    <section id="install">
+      <div class="sec-head"><div class="sec-num">2</div><h2 class="serif">Installation &amp; setup</h2></div>
+      <p class="sec-sub">Get from install to your first approved wholesale customer.</p>
+      <div class="rule"></div>
+      <p class="section-intro">After installing from the Shopify App Store, a short onboarding walks you through the basics. Here's the recommended order.</p>
+      <ul class="flow">
+        <li><strong>Install the app</strong> Approve the requested permissions. The app opens inside your Shopify admin.</li>
+        <li><strong>Enable the storefront blocks</strong> Turn on the app blocks in your theme so prices and tags appear. See <a href="#blocks">Storefront blocks</a>.</li>
+        <li><strong>Create your first price group</strong> Set a name, discount, and customer tag under <span class="field">Price Groups</span>.</li>
+        <li><strong>Choose how customers join</strong> Add the registration form to a page, or tag existing customers directly.</li>
+        <li><strong>Test with a sample customer</strong> Approve a test application, log in as that customer, and confirm wholesale prices appear.</li>
+      </ul>
+      <div class="warn"><span class="lab">Required first</span>The storefront shows no wholesale pricing until the <strong>Wholesale Auto Tag</strong> app embed is enabled in your theme. This is the #1 reason "nothing happens" after install — enable it before anything else.</div>
+    </section>
+
+    <!-- 03 BILLING -->
+    <section id="billing">
+      <div class="sec-head"><div class="sec-num">3</div><h2 class="serif">Plans &amp; billing</h2></div>
+      <p class="sec-sub">Four plans, billed through Shopify on your regular invoice.</p>
+      <div class="rule"></div>
+      <p class="section-intro">Manage your subscription under <span class="field">Billing</span>. Each plan unlocks more of the app; enforcement is server-side, so feature access updates the moment you change plans.</p>
+      <table>
+        <thead><tr><th>Plan</th><th>Price</th><th>Best for</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Free</strong></td><td>$0</td><td>Trying the app and basic wholesale setup.</td></tr>
+          <tr><td><strong>Starter</strong></td><td>$14 / mo</td><td>Small stores starting out with wholesale.</td></tr>
+          <tr><td><strong>Growth</strong></td><td>$39 / mo</td><td>Growing B2B catalogs needing more features.</td></tr>
+          <tr><td><strong>Enterprise</strong></td><td>$59 / mo</td><td>High-volume stores using the full feature set, including ERP and net terms.</td></tr>
+        </tbody>
+      </table>
+      <div class="tip"><span class="lab">Changing plans</span>Upgrade or downgrade anytime from the Billing page. Higher-tier features (such as company profiles, net terms, and ERP) become available immediately on the plans that include them.</div>
+    </section>
+
+    <!-- 04 DASHBOARD -->
+    <section id="dashboard">
+      <div class="sec-head"><div class="sec-num">4</div><h2 class="serif">Dashboard</h2></div>
+      <p class="sec-sub">Your home screen inside the Shopify admin.</p>
+      <div class="rule"></div>
+      <p>The dashboard is the first screen you see when opening the app. It gives you quick access to your price groups, pending applications, and settings, and serves as the jumping-off point to every feature in the left navigation. New stores see onboarding prompts here to guide first-time setup.</p>
+    </section>
+
+    <!-- 05 GROUPS -->
+    <section id="groups">
+      <div class="sec-head"><div class="sec-num">5</div><h2 class="serif">Price groups</h2></div>
+      <p class="sec-sub">The pricing tiers every wholesale customer belongs to.</p>
+      <div class="rule"></div>
+      <p class="section-intro">A price group is a wholesale tier. Every approved customer belongs to one group, and that group decides their discount and the minimums they must meet. Manage them under <span class="field">Price Groups</span>.</p>
+      <table>
+        <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="field">Name</td><td>An internal label (e.g. "Gold", "Distributors"). Customers don't see it.</td></tr>
+          <tr><td class="field">Discount %</td><td>Default percentage off retail for the group (e.g. 50 = 50% off).</td></tr>
+          <tr><td class="field">Customer tag</td><td>The unique Shopify tag applied to members (e.g. <code>wholesale_gold</code>).</td></tr>
+          <tr><td class="field">Min order amount</td><td>Minimum dollar value <em>per line item</em> to qualify. <code>0</code> = no minimum.</td></tr>
+          <tr><td class="field">Min order quantity</td><td>Minimum units <em>per line item</em> to qualify. <code>0</code> = no minimum.</td></tr>
+          <tr><td class="field">Pricing rules</td><td>Optional fixed prices and volume tiers (see next two sections).</td></tr>
+        </tbody>
+      </table>
+      <p>You can edit a group's discount inline, or open the create/edit modal for full control. Each group can hold its own product pricing rules and volume tiers.</p>
+      <div class="note"><span class="lab">Minimums are per line item</span>If a group requires 5 units, a customer buying 3 of Product A and 6 of Product B gets the wholesale price on Product B only — Product A pays retail until they add more.</div>
+    </section>
+
+    <!-- 06 VOLUME -->
+    <section id="volume">
+      <div class="sec-head"><div class="sec-num">6</div><h2 class="serif">Volume / tiered pricing</h2></div>
+      <p class="sec-sub">Buy-more-save-more pricing within a group.</p>
+      <div class="rule"></div>
+      <p class="section-intro">Volume pricing lets a single product get a bigger discount as the quantity climbs — classic wholesale "break" pricing. You define quantity tiers, and the app applies the best one the customer qualifies for.</p>
+      <h3>How tiers work</h3>
+      <ul>
+        <li>Each tier has a <strong>minimum quantity</strong> and a <strong>price or discount</strong> for reaching it.</li>
+        <li>As the customer increases quantity, they automatically move up to the better tier.</li>
+        <li>A <strong>tier table</strong> appears on the product badge so buyers can see the breaks (e.g. "5+ = 40% off, 10+ = 50% off").</li>
+        <li>The wholesale ticker can advertise the best available tier as <strong>"Up to X% off"</strong>.</li>
+      </ul>
+      <div class="tip"><span class="lab">Example</span>Set tiers of 5 units → 40% off, 10 units → 50% off. A buyer adding 12 units automatically gets the 50% tier; the product badge shows the full table so they know the next break.</div>
+    </section>
+
+    <!-- 07 PER-PRODUCT -->
+    <section id="pricing">
+      <div class="sec-head"><div class="sec-num">7</div><h2 class="serif">Per-product pricing</h2></div>
+      <p class="sec-sub">Exact wholesale prices for specific products or variants.</p>
+      <div class="rule"></div>
+      <p class="section-intro">When a flat group discount isn't enough, set a <strong>fixed wholesale price</strong> on a specific product or variant under <span class="field">Per-Product Pricing</span>. A fixed price overrides the group's percentage discount.</p>
+      <table>
+        <thead><tr><th>Scenario</th><th>What the customer pays</th></tr></thead>
+        <tbody>
+          <tr><td>Group discount only (50%)</td><td>50% off retail on qualifying lines</td></tr>
+          <tr><td>Group discount + product rule ($30 fixed)</td><td>$30 flat on that product (rule wins)</td></tr>
+          <tr><td>Variant-specific rule</td><td>Fixed price on that variant; other variants use the group discount</td></tr>
+        </tbody>
+      </table>
+      <div class="warn"><span class="lab">Still subject to minimums</span>A per-product price only applies when the line also meets the group's minimum quantity and amount. A fixed price doesn't bypass the qualifying rules.</div>
+    </section>
+
+    <!-- 08 MINORDER -->
+    <section id="minorder">
+      <div class="sec-head"><div class="sec-num">8</div><h2 class="serif">Minimum order rules</h2></div>
+      <p class="sec-sub">Set per group, enforced per line item.</p>
+      <div class="rule"></div>
+      <ul>
+        <li><strong>Minimum quantity</strong> — units of a single product required before that line earns the wholesale price.</li>
+        <li><strong>Minimum amount</strong> — the retail dollar value of a single line that must be reached to qualify.</li>
+        <li>An item must meet <strong>both</strong> minimums you've set to qualify. Set either to <code>0</code> to disable it.</li>
+      </ul>
+      <div class="note"><span class="lab">What the customer sees</span>When an item doesn't yet qualify, WholesaleReady shows a hint on the product page and cart — for example, prompting the buyer to add a few more units to unlock the wholesale price. This naturally encourages larger orders.</div>
+    </section>
+
+    <!-- 09 APPLICATIONS -->
+    <section id="applications">
+      <div class="sec-head"><div class="sec-num">9</div><h2 class="serif">Wholesale applications</h2></div>
+      <p class="sec-sub">Review and approve customers requesting wholesale access.</p>
+      <div class="rule"></div>
+      <p class="section-intro">When a customer submits the registration form, it appears under <span class="field">Applications</span> as <code>pending</code>. You decide what happens next.</p>
+      <ul class="flow">
+        <li><strong>Review the application</strong> See business name, email, and the requested group.</li>
+        <li><strong>Approve or reject</strong> Approving assigns the customer to a price group; rejecting leaves them as a normal customer.</li>
+        <li><strong>Automatic tagging</strong> On approval, the app adds the group's tag to the customer's Shopify profile and marks them as a wholesale member.</li>
+        <li><strong>Discount activates</strong> The next time that customer is logged in and shopping, their wholesale prices appear automatically.</li>
+      </ul>
+      <div class="tip"><span class="lab">Already have wholesale customers?</span>You don't have to wait for applications — add a group's customer tag directly to an existing Shopify customer and they'll be treated as a member.</div>
+    </section>
+
+    <!-- 10 COMPANIES -->
+    <section id="companies">
+      <div class="sec-head"><div class="sec-num">10</div><h2 class="serif">Company profiles</h2></div>
+      <p class="sec-sub">Group multiple buyers under one business, with roles and approval control.</p>
+      <div class="rule"></div>
+      <p class="section-intro">Real B2B buying is rarely one person. Company profiles let you represent a whole business — with several people buying under it, each with a defined role and permissions. Manage companies under <span class="field">Company Profiles</span>.</p>
+
+      <h3>Roles &amp; access</h3>
+      <p>Each member of a company is assigned a role that controls what they can do. Roles include, for example:</p>
+      <div class="badges">
+        <span class="rbadge">Owner</span>
+        <span class="rbadge">Designer</span>
+        <span class="rbadge">Buyer</span>
+        <span class="rbadge">Member</span>
+      </div>
+      <p>The <strong>Owner</strong> has the most control (managing the team and approvals), while other roles can be limited — for example, allowed to browse and build orders but not to check out until an order is approved.</p>
+
+      <h3>Approval workflow</h3>
+      <p>A company can have <span class="field">Require approval</span> turned on. When enabled, orders placed by certain members are held as <strong>drafts</strong> until an authorized person at the company (or you) approves them. This mirrors how businesses run purchase approvals internally.</p>
+
+      <div class="note"><span class="lab">Why it matters</span>Company profiles let a single business account have multiple logins with different permissions and a built-in approval step — something normally reserved for Shopify Plus B2B.</div>
+    </section>
+
+    <!-- 11 TEAM -->
+    <section id="team">
+      <div class="sec-head"><div class="sec-num">11</div><h2 class="serif">Team management</h2></div>
+      <p class="sec-sub">Owners add, remove, and re-role the people inside a company.</p>
+      <div class="rule"></div>
+      <p class="section-intro">Within a company profile, the Owner manages the team — controlling who can buy and what they're allowed to do.</p>
+      <ul>
+        <li><strong>Add members</strong> Invite or add people to the company.</li>
+        <li><strong>Remove members</strong> Revoke access when someone leaves the business.</li>
+        <li><strong>Change roles</strong> Promote or restrict a member (e.g. from Member to Owner, or limit checkout rights).</li>
+      </ul>
+      <div class="note"><span class="lab">Built securely</span>Roles and permissions are always re-verified on the server before any team change takes effect — the app never simply trusts what a browser sends. This keeps a member from granting themselves extra access.</div>
+    </section>
+
+    <!-- 12 TERMS -->
+    <section id="terms">
+      <div class="sec-head"><div class="sec-num">12</div><h2 class="serif">Net payment terms</h2></div>
+      <p class="sec-sub">Let trusted businesses buy now and pay later.</p>
+      <div class="rule"></div>
+      <p>Net payment terms let approved companies place orders on terms — such as Net 30 — rather than paying immediately at checkout. This is standard practice in wholesale, where established buyers are invoiced and pay within an agreed window. Assign terms to the companies you trust, and they can order without upfront payment.</p>
+    </section>
+
+    <!-- 13 CREDIT -->
+    <section id="credit">
+      <div class="sec-head"><div class="sec-num">13</div><h2 class="serif">Store credit</h2></div>
+      <p class="sec-sub">Maintain a credit balance for wholesale accounts.</p>
+      <div class="rule"></div>
+      <p>Store credit lets you hold a balance on a wholesale account that can be applied toward orders — useful for refunds, returns, promotional credit, or pre-paid arrangements. The credit is tracked against the customer or company and applied during their purchases.</p>
+    </section>
+
+    <!-- 14 REPS -->
+    <section id="reps">
+      <div class="sec-head"><div class="sec-num">14</div><h2 class="serif">Sales reps &amp; flow automation</h2></div>
+      <p class="sec-sub">Assign accounts to reps and automate routine actions.</p>
+      <div class="rule"></div>
+      <h3>Sales rep assignment</h3>
+      <p>Assign wholesale accounts to specific sales representatives so each rep owns their book of business. This helps larger operations route relationships, follow-ups, and account management to the right person.</p>
+      <h3>Flow automation</h3>
+      <p>Flow automation connects WholesaleReady events (like a new application or an approval) to automated actions, so routine steps happen without manual effort — for example, triggering notifications or downstream workflows when something changes.</p>
+    </section>
+
+    <!-- 15 ERP -->
+    <section id="erp">
+      <div class="sec-head"><div class="sec-num">15</div><h2 class="serif">ERP integration</h2></div>
+      <p class="sec-sub">Connect wholesale data to your back-office systems.</p>
+      <div class="rule"></div>
+      <p>ERP integration lets wholesale order and account data flow to the systems that run your business — inventory, accounting, or fulfillment platforms. This keeps your wholesale operation in sync with the tools your team already uses, instead of managing it in isolation.</p>
+      <div class="tip"><span class="lab">Best for</span>Higher-volume stores on the Enterprise plan that already run a back-office ERP and need wholesale data to stay consistent across systems.</div>
+    </section>
+
+    <!-- 16 SETTINGS -->
+    <section id="settings">
+      <div class="sec-head"><div class="sec-num">16</div><h2 class="serif">Settings page</h2></div>
+      <p class="sec-sub">Where loyalty, the ticker, and storefront behavior are configured.</p>
+      <div class="rule"></div>
+      <p class="section-intro">The <span class="field">Settings</span> page is the control center for storefront-facing behavior that isn't tied to a single group. From here you manage:</p>
+      <table>
+        <thead><tr><th>Setting area</th><th>What you control</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Loyalty discount</strong></td><td>A cart-wide reward for non-wholesale shoppers (see next section).</td></tr>
+          <tr><td><strong>Wholesale ticker</strong></td><td>The discount badges shown on product cards across the store.</td></tr>
+          <tr><td><strong>Display behavior</strong></td><td>How and where wholesale prices and hints appear to customers.</td></tr>
+        </tbody>
+      </table>
+      <p>Changes you save here take effect on the storefront on the customer's next page load.</p>
+    </section>
+
+    <!-- 17 LOYALTY -->
+    <section id="loyalty">
+      <div class="sec-head"><div class="sec-num">17</div><h2 class="serif">Loyalty discount</h2></div>
+      <p class="sec-sub">A cart-wide reward for your regular (non-wholesale) customers.</p>
+      <div class="rule"></div>
+      <p class="section-intro">The loyalty discount rewards <strong>non-wholesale</strong> shoppers with a cart-wide discount when they spend above a threshold. Configure it under <span class="field">Settings</span>.</p>
+      <table>
+        <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="field">Enabled</td><td>Turns the loyalty discount on or off.</td></tr>
+          <tr><td class="field">Minimum spend</td><td>The cart total a customer must reach to earn it.</td></tr>
+          <tr><td class="field">Discount</td><td>The reward amount.</td></tr>
+          <tr><td class="field">Type</td><td><code>flat</code> for a fixed dollar amount, or <code>percent</code> for a percentage off the cart.</td></tr>
+        </tbody>
+      </table>
+      <div class="tip"><span class="lab">Who gets it</span>Loyalty is for non-wholesale shoppers only. Wholesale-approved customers already get group pricing, so the loyalty teaser is hidden for them to prevent stacking.</div>
+    </section>
+
+    <!-- 18 TICKER -->
+    <section id="ticker">
+      <div class="sec-head"><div class="sec-num">18</div><h2 class="serif">Wholesale ticker</h2></div>
+      <p class="sec-sub">Discount badges on product cards across your store.</p>
+      <div class="rule"></div>
+      <p class="section-intro">The ticker places a visual badge on product cards — collections, search, the home page — so wholesale customers can see at a glance that special pricing applies. Configure it under <span class="field">Settings</span>.</p>
+      <table>
+        <thead><tr><th>Setting</th><th>Options</th></tr></thead>
+        <tbody>
+          <tr><td class="field">Enabled</td><td>Show or hide the ticker.</td></tr>
+          <tr><td class="field">Style</td><td><code>badge</code> (pill, corner), <code>banner</code> (bottom strip), <code>price-tag</code> (side tag), <code>ribbon</code> (rotated corner).</td></tr>
+          <tr><td class="field">Label</td><td>The text shown, e.g. "Wholesale Price".</td></tr>
+          <tr><td class="field">Color</td><td>The accent color of the badge (default green <code>#1a6b45</code>).</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><span class="lab">Only members see it</span>The ticker shows only to logged-in wholesale customers. Regular shoppers and visitors never see it, so your public storefront stays unchanged. With volume pricing, it can advertise the best break as "Up to X% off".</div>
+    </section>
+
+    <!-- 19 DRAFTS -->
+    <section id="drafts">
+      <div class="sec-head"><div class="sec-num">19</div><h2 class="serif">Save to list / drafts</h2></div>
+      <p class="sec-sub">A floating panel for buyers to build and reuse orders.</p>
+      <div class="rule"></div>
+      <p class="section-intro">Wholesale buyers often reorder the same items. The Save to List / Drafts feature gives them a floating panel on the storefront to manage saved orders without checking out immediately.</p>
+      <p>From the panel, a buyer can:</p>
+      <ul>
+        <li><strong>Save</strong> products to a list for later.</li>
+        <li><strong>Rename</strong> or <strong>delete</strong> saved lists.</li>
+        <li><strong>Mark as ordered</strong> once a list has been purchased.</li>
+        <li><strong>Add to cart</strong> straight from a saved list to reorder quickly.</li>
+      </ul>
+      <div class="tip"><span class="lab">Pairs with company approval</span>For companies that require approval, saved drafts are a natural way for members to build orders that an Owner can review before they're placed.</div>
+    </section>
+
+    <!-- 20 SCOPE -->
+    <section id="scope">
+      <div class="sec-head"><div class="sec-num">20</div><h2 class="serif">Product scope</h2></div>
+      <p class="sec-sub">Control where wholesale widgets appear on the storefront.</p>
+      <div class="rule"></div>
+      <p class="section-intro">Product scope controls which parts of your storefront the wholesale widgets touch, so pricing and badges appear exactly where you want — and nowhere you don't.</p>
+      <div class="note"><span class="lab">Why it exists</span>Storefront sections like "You may also like" or related-product carousels can accidentally pick up wholesale badges or buttons. Scoping keeps the wholesale display on the right product areas and prevents it from leaking into unrelated recommendation sections.</div>
+      <p>If you ever notice a wholesale badge or "Save to List" button showing up somewhere unexpected on a page, product scope is the setting that governs that placement.</p>
+    </section>
+
+    <!-- 21 BLOCKS -->
+    <section id="blocks">
+      <div class="sec-head"><div class="sec-num">21</div><h2 class="serif">Storefront blocks</h2></div>
+      <p class="sec-sub">The theme blocks that power the customer-facing experience.</p>
+      <div class="rule"></div>
+      <p class="section-intro">WholesaleReady adds its storefront features through theme blocks you enable in the Shopify theme customizer (<span class="field">Online Store → Themes → Customize</span>). Each has a specific home.</p>
+      <table>
+        <thead><tr><th>Block</th><th>Where to add it</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Wholesale Auto Tag</strong></td><td>Sections → App embeds</td><td>Required. Tags wholesale customers on each visit and powers cart pricing. Turn on first.</td></tr>
+          <tr><td><strong>Wholesale Badge</strong></td><td>Product page template</td><td>Shows the wholesale price, volume tier table, and qualifying hints on the product page.</td></tr>
+          <tr><td><strong>Wholesale Ticker</strong></td><td>Sections → App embeds</td><td>Adds discount indicators on every product card.</td></tr>
+          <tr><td><strong>Registration Form</strong></td><td>Any page template</td><td>The application form customers use to request wholesale access.</td></tr>
+          <tr><td><strong>Quick Order</strong></td><td>Any page template</td><td>A bulk-ordering widget for wholesale buyers, with SKU search.</td></tr>
+          <tr><td><strong>Company Drafts</strong></td><td>Any page / app embed</td><td>The Save to List / Drafts floating panel.</td></tr>
+        </tbody>
+      </table>
+      <div class="tip"><span class="lab">Tip</span>"App embeds" are global toggles at the bottom of the theme customizer's left panel. "Template" blocks are added inside a specific page using <strong>Add block</strong>.</div>
+    </section>
+
+    <!-- 22 CHECKOUT -->
+    <section id="checkout">
+      <div class="sec-head"><div class="sec-num">22</div><h2 class="serif">Checkout flow</h2></div>
+      <p class="sec-sub">How discounts apply automatically — no code for customers.</p>
+      <div class="rule"></div>
+      <p class="section-intro">You don't need to do anything for discounts to apply at checkout. Here's what happens behind the scenes.</p>
+      <ul class="flow">
+        <li><strong>Customer shops</strong> Wholesale prices show on product pages and in the cart as they browse.</li>
+        <li><strong>Each line is checked</strong> Every item is evaluated on its own quantity and total against the group's minimums (and volume tiers).</li>
+        <li><strong>Cart is prepared for checkout</strong> When the customer checks out, the app confirms their wholesale status and current pricing rules.</li>
+        <li><strong>Discounts apply automatically</strong> Shopify applies the correct wholesale prices at the payment step — no discount code needed.</li>
+      </ul>
+      <div class="note"><span class="lab">Why prices stay accurate</span>Qualifying is recalculated at checkout, so a customer can't get a wholesale price on an item that no longer meets the minimum (for example, after reducing quantity). Items that fail the rules simply pay retail.</div>
+    </section>
+
+    <!-- 23 FAQ -->
+    <section id="faq">
+      <div class="sec-head"><div class="sec-num">23</div><h2 class="serif">FAQ &amp; troubleshooting</h2></div>
+      <p class="sec-sub">Quick answers to the issues merchants hit most.</p>
+      <div class="rule"></div>
+
+      <details><summary>Wholesale prices aren't showing on my store</summary><div class="body"><p>Almost always the <strong>Wholesale Auto Tag</strong> app embed is off. Open the theme customizer, scroll to App embeds, and enable it. Also confirm the customer is approved, logged in, and that their group has a discount above 0%.</p></div></details>
+
+      <details><summary>A customer was approved but still sees retail prices</summary><div class="body"><p>Approved customers are recognized on their next visit. Ask them to log out and back in, or refresh the page. Also check the cart actually meets the group's minimum quantity and amount — items below the minimum correctly stay at retail.</p></div></details>
+
+      <details><summary>Only some items in the cart got the wholesale price</summary><div class="body"><p>Expected. Minimums are checked per line item, not per cart. An item only earns the wholesale price when its own quantity and line total meet the thresholds.</p></div></details>
+
+      <details><summary>What's the difference between a price group and a company?</summary><div class="body"><p>A <strong>price group</strong> defines pricing (discount, minimums, tiers). A <strong>company</strong> is a business with multiple buyers, roles, and an approval workflow. A company's buyers are still priced according to a group.</p></div></details>
+
+      <details><summary>Do customers need to enter a discount code?</summary><div class="body"><p>No. Wholesale pricing is applied automatically at checkout based on the customer's group and cart. There's no code to share or enter.</p></div></details>
+
+      <details><summary>Can I set an exact price for one product instead of a percentage?</summary><div class="body"><p>Yes — use a per-product pricing rule. A fixed price overrides the group's percentage for that product or variant. The line still has to meet the group's minimums.</p></div></details>
+
+      <details><summary>A wholesale badge is showing in "You may also like"</summary><div class="body"><p>That's a product scope issue. Product scope controls which storefront areas the widgets touch — adjust it so badges stay on the intended product areas and out of recommendation carousels.</p></div></details>
+
+      <details><summary>Will regular customers be affected by wholesale pricing?</summary><div class="body"><p>No. Wholesale pricing applies only to approved, tagged customers. Everyone else sees normal retail prices. The optional loyalty discount is the only feature aimed at non-wholesale shoppers.</p></div></details>
+    </section>
+
+    <footer>
+      Get WholesaleReady — Merchant User Guide &nbsp;·&nbsp; <span class="v">v2.0</span> &nbsp;·&nbsp; B2B wholesale pricing for Shopify.<br>
+      Need a feature explained that isn't here? Reach out through your app support channel.
+    </footer>
+
+    </div>
+  </main>
+</div>
+</body>
+</html>
